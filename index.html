@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Education Consultancy Brasil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0891b2;
+            --accent: #f59e0b;
+            --text: #1f2937;
+            --light: #f9fafb;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            z-index: 1001;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .lang-toggle {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Hamburger Menu for Mobile */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 140px 2rem 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            animation: fadeInUp 1s 0.6s both;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 1rem auto;
+        }
+
+        /* Foundation Grid */
+        .foundation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .foundation-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .foundation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: var(--secondary);
+        }
+
+        .foundation-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .foundation-icon {
+            font-size: 2rem;
+        }
+
+        .foundation-preview {
+            color: var(--text);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .foundation-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .foundation-card.expanded .foundation-details {
+            max-height: 3000px;
+        }
+
+        .foundation-full-text {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #e5e7eb;
+            white-space: pre-line;
+            line-height: 1.8;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: var(--secondary);
+        }
+
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .team-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-position {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-preview {
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .team-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .team-card.expanded .team-details {
+            max-height: 3000px;
+        }
+
+        .team-full-bio {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #e5e7eb;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        .team-full-bio h4 {
+            color: var(--primary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .team-full-bio p {
+            margin-bottom: 1rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: var(--secondary);
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-icon {
+            font-size: 1.5rem;
+        }
+
+        .service-preview {
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .service-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .service-card.expanded .service-details {
+            max-height: 5000px;
+        }
+
+        .service-full-description {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .service-included {
+            background: #f0f9ff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .service-included h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-included ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-included li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-included li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .service-scenario {
+            background: #fef3c7;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .service-scenario strong {
+            color: var(--primary);
+        }
+
+        .service-solution {
+            background: #d1fae5;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .service-solution strong {
+            color: #065f46;
+        }
+
+        .service-meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+        }
+
+        .service-meta div {
+            flex: 1;
+        }
+
+        .service-meta strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Process Timeline */
+        .process-timeline {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 16.66%;
+            right: 16.66%;
+            height: 3px;
+            background: var(--secondary);
+            z-index: 0;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .process-step h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .process-step p {
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Contact Form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item-icon {
+            font-size: 1.5rem;
+            margin-top: 0.2rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        input, textarea, select {
+            padding: 0.8rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button[type="submit"] {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(8, 145, 178, 0.3);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.7);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-timeline {
+                grid-template-columns: 1fr;
+            }
+
+            .process-timeline::before {
+                display: none;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .foundation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Global Education Consultancy Brasil</div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link" data-en="Home" data-pt="Início">Home</a></li>
+                <li><a href="#foundation" class="nav-link" data-en="Our Foundation" data-pt="Nossos Pilares">Our Foundation</a></li>
+                <li><a href="#about" class="nav-link" data-en="Who We Are" data-pt="Quem Somos">Who We Are</a></li>
+                <li><a href="#services" class="nav-link" data-en="Services" data-pt="Serviços">Services</a></li>
+                <li><a href="#process" class="nav-link" data-en="Our Process" data-pt="Nosso Processo">Our Process</a></li>
+                <li><a href="#contact" class="nav-link" data-en="Contact" data-pt="Contato">Contact</a></li>
+                <li><button class="lang-toggle" onclick="toggleLanguage()">PT/EN</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title" data-en="Global Education Consultancy Brasil" data-pt="Global Education Consultancy Brasil">Global Education Consultancy Brasil</h1>
+            <p class="tagline" data-en="From the UK to Brazil—Educational Excellence Without Borders" data-pt="Do Reino Unido ao Brasil—Excelência Educacional Sem Fronteiras">From the UK to Brazil—Educational Excellence Without Borders</p>
+            <p class="hero-description" data-en="We transform educational efficiency with smarter solutions and lasting impact. We empower Brazilian and international institutions through innovative, project-based consulting." data-pt="Transformamos a eficiência educacional com soluções mais inteligentes e impacto duradouro. Capacitamos instituições brasileiras através de consultoria inovadora e baseada em projetos.">We transform educational efficiency with smarter solutions and lasting impact. We empower Brazilian and international institutions through innovative, project-based consulting.</p>
+            <a href="#contact" class="cta-button" data-en="Start Your Free Consultation" data-pt="Inicie Sua Consulta Gratuita">Start Your Free Consultation</a>
+        </div>
+    </section>
+
+    <!-- Our Foundation Section -->
+    <section id="foundation" style="background: var(--light);">
+        <h2 class="section-title" data-en="Our Foundation" data-pt="Nossos Pilares">Our Foundation</h2>
+        <div class="foundation-grid" id="foundationGrid"></div>
+    </section>
+
+    <!-- Who We Are Section -->
+    <section id="about">
+        <h2 class="section-title" data-en="Who We Are" data-pt="Quem Somos">Who We Are</h2>
+        
+        <!-- Company Introduction -->
+        <div style="max-width: 900px; margin: 0 auto 3rem;">
+            <div class="about-intro" style="line-height: 1.8; margin-bottom: 2rem;">
+                <p style="margin-bottom: 1rem;" data-en="At Global Education Consultancy Brasil, we don't just advise schools, we transform them. We bridge the educational ambitions of Brazilian institutions with worldwide expertise from decades of leadership in world-class UK schools. Our mission is clear: turn proven international best practices into measurable local impact through practical, personalized, and culturally intelligent solutions." data-pt="Na Global Education Consultancy Brasil, nós não apenas orientamos escolas, nós as transformamos. Conectamos as ambições educacionais das instituições brasileiras à experiência internacional adquirida em décadas de liderança em escolas de excelência no Reino Unido. Nossa missão é clara: transformar as melhores práticas globais em impacto local mensurável, por meio de soluções práticas, personalizadas e culturalmente inteligentes.">At Global Education Consultancy Brasil, we don't just advise schools, we transform them. We bridge the educational ambitions of Brazilian institutions with worldwide expertise from decades of leadership in world-class UK schools. Our mission is clear: turn proven international best practices into measurable local impact through practical, personalized, and culturally intelligent solutions.</p>
+
+                <p style="margin-bottom: 1rem;" data-en="Founded by Janio Cruz, our consultancy is built on a foundation of real-world results, not theoretical frameworks. Our leadership team has collectively shaped educational excellence across four continents, leading schools through complex transformations that deliver lasting improvements in student outcomes, teacher performance, and institutional reputation." data-pt="Fundada por Janio Cruz, a consultoria tem como base resultados concretos, não modelos teóricos. Nossa equipe de liderança ajudou a moldar a excelência educacional em quatro continentes, conduzindo escolas por processos complexos de transformação que geraram melhorias duradouras no desempenho dos alunos, na atuação dos professores e na reputação institucional.">Founded by Janio Cruz, our consultancy is built on a foundation of real-world results, not theoretical frameworks. Our leadership team has collectively shaped educational excellence across four continents, leading schools through complex transformations that deliver lasting improvements in student outcomes, teacher performance, and institutional reputation.</p>
+
+                <p style="margin-bottom: 1rem;" data-en="What sets us apart is our on-the-ground experience in the exact challenges you face: designing bilingual curricula that actually work, building student leadership systems that transform school culture, training teachers who lack confidence in bilingual delivery, and navigating the complexities of international accreditation while maintaining BNCC compliance." data-pt="O que nos diferencia é a vivência direta dos mesmos desafios enfrentados pelas escolas brasileiras: desenvolver currículos bilíngues que realmente funcionam; criar sistemas de liderança estudantil que transformam a cultura escolar; capacitar professores que ainda não se sentem confiantes em ministrar aulas em inglês; e equilibrar as exigências das certificações internacionais com o cumprimento da BNCC.">What sets us apart is our on-the-ground experience in the exact challenges you face: designing bilingual curricula that actually work, building student leadership systems that transform school culture, training teachers who lack confidence in bilingual delivery, and navigating the complexities of international accreditation while maintaining BNCC compliance.</p>
+
+                <p style="margin-bottom: 1rem;" data-en="Our multidisciplinary team brings together former Heads of Department across Science, Modern Foreign Languages, Physical Education, Drama, and Primary Education, alongside specialists in Inclusion & Belonging (I&B) and a College Vice Principal. Each consultant has led significant institutional change, managed complex projects, and delivered measurable improvements in their specialist areas." data-pt="Nossa equipe multidisciplinar reúne ex-líderes de Departamento em Ciências, Línguas Estrangeiras Modernas, Educação Física, Teatro e Educação Primária, além de especialistas em Inclusão e Pertencimento (I&B) e um Vice-Diretor de escola. Cada consultor liderou mudanças institucionais significativas, gerenciou projetos complexos e entregou melhorias mensuráveis em suas áreas de especialização.">Our multidisciplinary team brings together former Heads of Department across Science, Modern Foreign Languages, Physical Education, Drama, and Primary Education, alongside specialists in Inclusion & Belonging (I&B) and a College Vice Principal. Each consultant has led significant institutional change, managed complex projects, and delivered measurable improvements in their specialist areas.</p>
+
+                <p style="margin-bottom: 2rem;" data-en="We don't send junior consultants. When you work with us, you get senior educational leaders who have walked in your shoes, and successfully transformed schools facing the same challenges you face today." data-pt="Nós não enviamos consultores iniciantes. Ao trabalhar conosco, sua escola conta com líderes educacionais com vasta experiência que conhecem, na prática, os mesmos desafios que você enfrenta, e sabem como superá-los com sucesso.">We don't send junior consultants. When you work with us, you get senior educational leaders who have walked in your shoes, and successfully transformed schools facing the same challenges you face today.</p>
+            </div>
+
+            <!-- Our Multidisciplinary Advantage -->
+            <div class="multidisciplinary-advantage" style="background: var(--light); padding: 2rem; border-radius: 15px; margin-bottom: 3rem;">
+                <h3 style="color: var(--primary); font-size: 1.8rem; margin-bottom: 1.5rem;" data-en="Our Multidisciplinary Advantage" data-pt="Equipe Multidisciplinar de Especialistas">Our Multidisciplinary Advantage</h3>
+                <p style="margin-bottom: 1rem;" data-en="The quality of an audit is defined by the team conducting it. Our core specialists include:" data-pt="A qualidade de uma consultoria é definida pela experiência de quem a conduz. Por isso, reunimos uma equipe formada por líderes educacionais com trajetórias comprovadas:">The quality of an audit is defined by the team conducting it. Our core specialists include:</p>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--secondary); font-weight: bold;">•</span>
+                        <strong data-en="College Vice Principal:" data-pt="Vice-diretor de Colégio:">College Vice Principal:</strong>
+                        <span data-en="Expertise in high-level institutional strategy and whole-school accountability." data-pt="especialista em estratégia institucional e gestão escolar global.">Expertise in high-level institutional strategy and whole-school accountability.</span>
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--secondary); font-weight: bold;">•</span>
+                        <strong data-en="EDI Leader:" data-pt="Líder em Inclusão e Pertencimento (I&B):">EDI Leader:</strong>
+                        <span data-en="Ensures your school's practices meet the modern standard for Equity, Diversity, and Inclusion." data-pt="garante práticas alinhadas aos padrões contemporâneos de diversidade e pertencimento.">Ensures your school's practices meet the modern standard for Equity, Diversity, and Inclusion.</span>
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--secondary); font-weight: bold;">•</span>
+                        <strong data-en="Primary Education Specialist:" data-pt="Especialista em Educação Primária:">Primary Education Specialist:</strong>
+                        <span data-en="Focuses on foundational language and literacy development, critical for successful bilingual immersion." data-pt="foca no desenvolvimento da linguagem e alfabetização, fundamentais para a imersão bilíngue de sucesso.">Focuses on foundational language and literacy development, critical for successful bilingual immersion.</span>
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--secondary); font-weight: bold;">•</span>
+                        <strong data-en="Heads of Department (Science, MFL, PE, Drama):" data-pt="Líderes de Departamento (Ciências, Línguas Estrangeiras, Educação Física, Artes Cênicas):">Heads of Department (Science, MFL, PE, Drama):</strong>
+                        <span data-en="Provides deep, subject-specific pedagogical audits, guaranteeing that global best practices are applied at the classroom level." data-pt="conduzem análises pedagógicas específicas e aplicam as melhores práticas internacionais em sala de aula.">Provides deep, subject-specific pedagogical audits, guaranteeing that global best practices are applied at the classroom level.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Team Members Grid -->
+        <div class="team-grid" id="teamGrid"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background: var(--light);">
+        <h2 class="section-title" data-en="Our Services" data-pt="Nossos Serviços">Our Services</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.1rem;" class="services-intro" data-en="Click on any service to see the full details, scenario, and solution" data-pt="Clique em qualquer serviço para ver todos os detalhes, cenário e solução">Click on any service to see the full details, scenario, and solution</p>
+        <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process">
+        <h2 class="section-title" data-en="Our Process" data-pt="Nosso Processo">Our Process</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.1rem;" class="process-intro" data-en="We keep things simple, structured, and strategic. Here's how we turn your goals into measurable results:" data-pt="Mantemos as coisas simples, estruturadas e estratégicas. Veja como transformamos seus objetivos em resultados mensuráveis:">We keep things simple, structured, and strategic. Here's how we turn your goals into measurable results:</p>
+        <div class="process-timeline">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3 class="step1-title" data-en="Discovery Consultation" data-pt="Primeira Sessão Estratégica">Discovery Consultation</h3>
+                <p class="step1-desc" data-en="Free 30-60 minute online consultation to understand your school's context, challenges, and ambitions. No pressure, no obligation—just honest insight." data-pt="Consulta online gratuita de 30-60 minutos para entender o contexto, desafios e ambições da sua escola. Sem pressão, sem obrigação—apenas insights honestos.">Free 30-60 minute online consultation to understand your school's context, challenges, and ambitions. No pressure, no obligation—just honest insight.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3 class="step2-title" data-en="Tailored Proposal" data-pt="Proposta Personalizada">Tailored Proposal</h3>
+                <p class="step2-desc" data-en="Following an in-depth needs analysis, we present a customized proposal with strategic opportunities, service recommendations, and transparent pricing." data-pt="Após uma análise aprofundada de necessidades, apresentamos uma proposta personalizada com oportunidades estratégicas, recomendações de serviços e preços transparentes.">Following an in-depth needs analysis, we present a customized proposal with strategic opportunities, service recommendations, and transparent pricing.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3 class="step3-title" data-en="Implementation & Support" data-pt="Implementação e Suporte">Implementation & Support</h3>
+                <p class="step3-desc" data-en="Our team delivers your bespoke project with professional project management, regular updates, and ongoing support for sustainable change." data-pt="Nossa equipe entrega seu projeto sob medida com gestão profissional, atualizações regulares e suporte contínuo para mudança sustentável.">Our team delivers your bespoke project with professional project management, regular updates, and ongoing support for sustainable change.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: var(--light);">
+        <h2 class="section-title" data-en="Contact Us" data-pt="Entre em Contato">Contact Us</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3 class="contact-title" data-en="Ready to Start?" data-pt="Pronto para Começar?">Ready to Start?</h3>
+                <p class="contact-subtitle" data-en="Schedule your free consultation and explore how we can support your goals." data-pt="Agende sua consulta gratuita e explore como podemos apoiar seus objetivos.">Schedule your free consultation and explore how we can support your goals.</p>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📧</div>
+                    <div>
+                        <strong>Email:</strong><br>
+                        <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="452f242b2c2a2637303f052228242c296b262a28">[email&#160;protected]</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📞</div>
+                    <div>
+                        <strong>Phone/WhatsApp:</strong><br>
+                        +44 7913 349 149
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">🌐</div>
+                    <div>
+                        <strong class="lang-label" data-en="Languages:" data-pt="Idiomas:">Languages:</strong><br>
+                        <span class="lang-list" data-en="English, Portuguese, Spanish" data-pt="Inglês, Português, Espanhol">English, Portuguese, Spanish</span>
+                    </div>
+                </div>
+            </div>
+            <form name="contact" method="POST" data-netlify="true" action="/?success=true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="contact">
+                <p hidden>
+                    <label>Don't fill this out: <input name="bot-field"></label>
+                </p>
+                <div class="form-group">
+                    <label class="form-label-name" data-en="Name *" data-pt="Nome *">Name *</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label-email" data-en="Email *" data-pt="E-mail *">Email *</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label-phone" data-en="Phone/WhatsApp *" data-pt="Telefone/WhatsApp *">Phone/WhatsApp *</label>
+                    <input type="tel" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label-school" data-en="School/Institution" data-pt="Escola/Instituição">School/Institution</label>
+                    <input type="text" name="school">
+                </div>
+                <div class="form-group">
+                    <label class="form-label-interest" data-en="Service of Interest" data-pt="Serviço de Interesse">Service of Interest</label>
+                    <select name="service">
+                        <option value="" class="select-option" data-en="Select a service..." data-pt="Selecione um serviço...">Select a service...</option>
+                        <option value="bilingual-program">Bilingual Program Development</option>
+                        <option value="teacher-development">Professional Development & Teacher Excellence</option>
+                        <option value="student-leadership">Student Leadership & Engagement</option>
+                        <option value="strategic-planning">Strategic Planning & Operational Excellence</option>
+                        <option value="accreditation">International Accreditation & Global Partnerships</option>
+                        <option value="parent-engagement">Parent Engagement & Community Building</option>
+                        <option value="other" class="select-other" data-en="Other" data-pt="Outro">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label-message" data-en="Message *" data-pt="Mensagem *">Message *</label>
+                    <textarea name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn" data-en="Send Message" data-pt="Enviar Mensagem">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/447913349149" target="_blank" class="whatsapp-float" title="Contact us on WhatsApp">
+        💬
+    </a>
+
+    <!-- Success Message (hidden by default) -->
+    <div id="successMessage" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); z-index: 9999; text-align: center; max-width: 500px;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+        <h2 style="color: var(--primary); margin-bottom: 1rem;" data-en="Message Sent!" data-pt="Mensagem Enviada!">Message Sent!</h2>
+        <p style="margin-bottom: 2rem;" data-en="Thank you for contacting us. We'll get back to you within 24 hours." data-pt="Obrigado por entrar em contato. Retornaremos em até 24 horas.">Thank you for contacting us. We'll get back to you within 24 hours.</p>
+        <button onclick="closeSuccess()" style="background: var(--primary); color: white; padding: 1rem 2rem; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem;" data-en="Close" data-pt="Fechar">Close</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Global Education Consultancy Brasil. <span class="footer-rights" data-en="All rights reserved." data-pt="Todos os direitos reservados.">All rights reserved.</span></p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        let currentLang = 'en';
+
+        // Foundation data
+        const foundation = {
+            en: [
+                {
+                    icon: "🌍",
+                    title: "Our Vision",
+                    preview: "Brazilian schools competing on the world stage with proven excellence, not empty promises. Where waiting lists replace marketing spend.",
+                    fullText: `We envision a Brazil where schools don't just claim excellence, they deliver it. Where "bilingual programme" means genuinely bilingual students. Where international standards aren't aspirational buzzwords but daily reality. Where parents pay premium tuition and see premium results.
+
+We see Brazilian schools confidently competing on the world stage, achieving international accreditations, attracting ambitious families, both Brazilian and international, and producing graduates who thrive at global universities. We see teachers empowered with world-class methodologies, delivering lessons with confidence rather than uncertainty. We see school leaders making data-driven decisions backed by clear KPIs, not gut feelings.
+
+Our vision is quantifiable transformation: command premium tuition through proven excellence, not empty promises. Enrolment waiting lists driven by reputation, not marketing. 90%+ parent satisfaction because promises become reality. Teacher retention that saves hundreds of thousands in recruitment costs. International partnerships that open new revenue streams.
+
+But transformation isn't just metrics, it is market position. We envision your school as the one families dream to enter, the one competitor's study, the one that sets the regional standard. Where your bilingual programme isn't "as good as" others, it's demonstrably superior. Where your British house system creates loyalty that makes mid-year transfers virtually impossible.
+
+This is our commitment: sharing decades of UK and international expertise, adapted for Brazilian context, to create sustainable competitive advantage. We don't deliver projects; we build capacity that lasts. We don't create dependency, we empower independence.
+
+We measure our success when your school becomes the standard others aspire to reach, financially thriving, academically excellent, and culturally vibrant.
+
+Welcome to your school's next chapter.`
+                },
+                {
+                    icon: "🎯",
+                    title: "Our Mission",
+                    preview: "We transform Brazilian schools from good to genuinely world-class, where excellence isn't claimed—it's proven.",
+                    fullText: `Our mission is to transform Brazilian schools from good to genuinely world-class, where excellence isn't claimed, it's proven.
+
+We partner with school leaders who refuse to settle for "bilingual programmes" that don't produce bilingual students. Who want international standards that actually prepare graduates for global universities. Who need their premium tuition justified by premium results, not marketing promises.
+
+We bring decades of UK and international educational expertise directly into your school, not as consultants who audit and leave, but as partners who build lasting capability. We design integrated bilingual curricula that work. We train teachers until confidence replaces uncertainty. We implement systems that turn ambitious plans into daily reality. We establish metrics that prove progress to sceptical parents and demanding boards.
+
+Our approach is surgical: we diagnose precisely, recommend specifically, and implement systematically. We don't deliver generic solutions, we create bespoke strategies adapted to your context, your teachers, your families, and your market position. Whether you need a complete curriculum overhaul, teacher development that actually changes classroom practice, or strategic planning that produces measurable ROI, we deliver transformation that lasts beyond our engagement.
+
+We measure success in retention rates, enrolment growth, teacher satisfaction, parent testimonials, and international accreditations achieved. We succeed when your school becomes the standard others study, when waiting lists replace marketing spend, when teachers stay because they're empowered, and when families pay premium tuition gladly because they see premium results.
+
+We exist to help Brazilian schools claim their rightful place on the global education stage, with the expertise, systems, and results to back it up.`
+                },
+                {
+                    icon: "💎",
+                    title: "Our Values",
+                    preview: "Excellence over promises. Brutal honesty. Capacity building, not dependency. Results that justify premium tuition.",
+                    fullText: `Excellence Over Promises
+
+We deliver measurable results, not aspirational rhetoric. Every recommendation is backed by evidence. Every strategy is tested by practice. Every outcome is quantifiable. We don't claim world-class, we build it, prove it, and help you sustain it.
+
+Brutal Honesty
+
+We tell you what you need to hear, not what you want to hear. If your bilingual programme is fragmented, we'll say so. If your teachers need support, we'll show you how. If your strategy won't work, we'll explain why and offer alternatives. Trust is built on truth, not politeness.
+
+Capacity Building, Not Dependency
+
+We succeed when you no longer need us. Our goal isn't recurring revenue, it's your independence. We transfer knowledge, train your team, document our systems, and ensure you can sustain excellence long after we leave. We build capability, not dependency.
+
+Adapted Excellence
+
+We don't import UK systems blindly; we adapt global best practices to Brazilian reality. We respect BNCC requirements, understand local parent expectations, and work within your resource constraints. World-class doesn't mean foreign, it means genuinely excellent in your context.
+
+ROI Accountability
+
+Your investment in us must produce measurable return. Better enrolment. Higher retention. Improved scores. Justified tuition premiums. International accreditations. We track these metrics because your board does, and because transformation without proof isn't transformation.
+
+Respectful Partnership
+
+We work with you, not above you. Your teachers know your students. Your leaders know your community. We bring global expertise; you bring local wisdom. Together, we create solutions neither could achieve alone. Partnership means mutual respect, shared ownership, and collaborative success.`
+                }
+            ],
+            pt: [
+                {
+                    icon: "🌍",
+                    title: "Nossa Visão",
+                    preview: "Escolas brasileiras competindo no cenário mundial com excelência comprovada, não com promessas vazias. Onde listas de espera substituem gastos com marketing.",
+                    fullText: `Imaginamos um Brasil onde as escolas não apenas declaram excelência, elas a entregam. Onde um "programa bilíngue" forma, de fato, alunos bilíngues. Onde os padrões internacionais não são apenas metas inspiracionais, mas uma realidade diária. Onde os pais pagam mensalidades premium e veem de fato resultados premium.
+
+Vemos escolas brasileiras competindo com confiança no cenário internacional, conquistando certificações reconhecidas mundialmente, atraindo famílias ambiciosas, brasileiras e estrangeiras, e formando alunos que prosperam em universidades globais. Vemos professores empoderados com metodologias de alto nível, ministrando aulas com segurança em vez de incerteza. Vemos gestores escolares tomando decisões baseadas em dados e respaldadas por indicadores-chave de desempenho (KPIs) claros, e não por intuição.
+
+Nossa visão é uma transformação mensurável: justificar mensalidades premium com excelência comprovada, não com promessas vazias. Listas de espera impulsionadas por reputação, não por marketing. Mais de 90% de satisfação dos pais porque as promessas se tornam realidade. Retenção de professores que economiza tempo e milhares de reais em custos de recrutamento. Parcerias internacionais que abrem novas fontes de receita.
+
+Mas transformação não é apenas métrica, é posicionamento de mercado. Visualizamos sua escola como aquela que as famílias sonham em ingressar, que os concorrentes estudam e que define o padrão regional. Onde seu programa bilíngue não é "tão bom quanto" outros, é comprovadamente superior. Onde o sistema de casas britânico cria vínculos tão fortes que tornam as transferências durante o ano praticamente impossíveis.
+
+Esse é o nosso compromisso: compartilhar décadas de experiência britânica e internacional, adaptada ao contexto brasileiro, para gerar vantagem competitiva sustentável. Não entregamos projetos, construímos capacidade duradoura. Não criamos dependência, promovemos autonomia.
+
+Medimos o sucesso quando sua escola se torna o padrão que as outras aspiram alcançar, financeiramente sólida, academicamente excelente e culturalmente vibrante.
+
+Bem-vindo ao próximo capítulo da sua escola.`
+                },
+                {
+                    icon: "🎯",
+                    title: "Nossa Missão",
+                    preview: "Transformamos escolas brasileiras de boas a genuinamente de classe mundial, onde a excelência não é declarada, é comprovada.",
+                    fullText: `Nossa missão é transformar escolas brasileiras de boas em verdadeiramente de padrão mundial, onde a excelência não é declarada, é comprovada.
+
+Trabalhamos com líderes escolares que se recusam a aceitar "programas bilíngues" que não formam alunos bilíngues; que desejam padrões internacionais que realmente preparem seus alunos para universidades globais; e que buscam justificar mensalidades premium com resultados premium, não com promessas de marketing.
+
+Trazemos décadas de experiência educacional do Reino Unido e de outros países diretamente para a sua escola, não como consultores que auditam e vão embora, mas como parceiros que constroem capacidade duradoura. Desenvolvemos currículos bilíngues integrados que funcionam. Formamos professores até que a confiança substitua a incerteza. Implementamos sistemas que transformam planos ambiciosos em realidade cotidiana. Estabelecemos métricas que comprovam o progresso para pais exigentes e conselhos criteriosos.
+
+Nossa abordagem é cirúrgica: diagnosticamos com precisão, recomendamos de forma específica e implementamos sistematicamente. Não oferecemos soluções genéricas, criamos estratégias sob medida, adaptadas ao seu contexto, aos seus professores, às suas famílias e ao seu posicionamento de mercado. Seja uma revisão curricular completa, um programa de formação docente que realmente transforma a prática em sala de aula, ou um planejamento estratégico que gere retorno mensurável sobre o investimento, entregamos transformações que perduram além do final do nosso contrato.
+
+Medimos o sucesso em taxas de retenção, crescimento de matrículas, satisfação dos professores, depoimentos de pais e certificações internacionais conquistadas. Temos êxito quando sua escola se torna referência para outras, quando listas de espera substituem gastos com marketing, quando professores permanecem porque se sentem valorizados, e quando famílias pagam mensalidades premium com satisfação por verem resultados excepcionais.
+
+Existimos para ajudar as escolas brasileiras a reivindicar seu lugar no cenário educacional global, com a expertise, os sistemas e os resultados que comprovem isso.`
+                },
+                {
+                    icon: "💎",
+                    title: "Nossos Valores",
+                    preview: "Excelência acima de promessas. Veracidade sem rodeios. Capacitação, não dependência. Resultados que justificam mensalidade premium.",
+                    fullText: `Excelência Acima de Promessas
+
+Entregamos resultados mensuráveis, não retórica aspiracional. Cada recomendação é respaldada por evidências. Cada estratégia é testada na prática. Cada resultado é quantificável. Não alegamos padrão mundial, construímos, provamos e ajudamos você a sustentar isso.
+
+Honestidade Brutal
+
+Dizemos o que você precisa ouvir, não o que quer ouvir. Se o seu programa bilíngue está fragmentado, diremos isso. Se seus professores precisam de suporte, mostraremos como. Se sua estratégia não vai funcionar, explicaremos o porquê e ofereceremos alternativas. A confiança é construída sobre a verdade, não sobre educação.
+
+Capacitação, Não Dependência
+
+Temos sucesso quando você não precisa mais de nós. Nosso objetivo não é receita recorrente, é sua independência. Transferimos conhecimento, treinamos sua equipe, documentamos nossos sistemas e garantimos que você possa sustentar a excelência muito tempo depois de partirmos. Construímos capacidade, não dependência.
+
+Excelência Adaptada
+
+Não importamos sistemas britânicos cegamente; adaptamos as melhores práticas globais à realidade brasileira. Respeitamos os requisitos da BNCC, entendemos as expectativas locais dos pais e trabalhamos dentro das suas restrições de recursos. Padrão mundial não significa estrangeiro, significa genuinamente excelente no seu contexto.
+
+Responsabilidade pelo ROI
+
+Seu investimento em nós deve produzir retorno mensurável. Melhor matrícula. Maior retenção. Notas melhoradas. Prêmios de mensalidade justificados. Certificações internacionais. Rastreamos essas métricas porque seu conselho também rastreia, e porque transformação sem prova não é transformação.
+
+Parceria Respeitosa
+
+Trabalhamos com você, não acima de você. Seus professores conhecem seus alunos. Seus líderes conhecem sua comunidade. Trazemos expertise global; você traz sabedoria local. Juntos, criamos soluções que nenhum poderia alcançar sozinho. Parceria significa respeito mútuo, propriedade compartilhada e sucesso colaborativo.`
+                }
+            ]
+        };
+
+        // Team data
+        const team = {
+            en: [
+                {
+                    name: "Janio Cruz",
+                    position: "Founder & CEO | 🇧🇷 Brazilian Roots, UK Leadership",
+                    initials: "JC",
+                    preview: "With more than 25 years of experience across Brazil, the United States, Ireland, and the United Kingdom, Janio Cruz provides the strategic vision that defines Global Education Consultancy Brasil.",
+                    fullBio: `With more than 25 years of experience across Brazil, the United States, Ireland, and the United Kingdom, Janio Cruz provides the strategic vision that defines Global Education Consultancy Brasil.
+
+His expertise is distinctive, blending the academic rigour of a BSc in Sports Science from USP with the practical experience of a British Teaching Certificate and advanced Project Management qualifications.
+
+As a former Head of PE, Head of Year, and House System Leader in London, Janio's leadership is built on managing both academic departments and complex student development systems. His approach ensures that every strategy we deliver is not just theoretically sound but operationally effective and culturally aligned.
+
+Janio's rare combination of Brazilian educational insight and British institutional excellence allows him to design solutions that honour the local context while meeting the highest international standards. He has led successful curriculum transformations, professional development programmes, and student leadership initiatives that have demonstrably improved school performance, teacher engagement, and reputation.
+
+Above all, Janio is passionate about helping schools deliver purposeful, high-quality education that prepares students not only for examinations, but for meaningful lives and successful futures in a globalised world.`
+                }
+            ],
+            pt: [
+                {
+                    name: "Janio Cruz",
+                    position: "Fundador e CEO | 🇧🇷 Raízes Brasileiras, Liderança Britânica",
+                    initials: "JC",
+                    preview: "Com mais de 25 anos de experiência internacional no Brasil, Estados Unidos, Irlanda e Reino Unido, Janio Cruz é o responsável pela visão estratégica que orienta a Global Education Consultancy Brasil.",
+                    fullBio: `Com mais de 25 anos de experiência internacional no Brasil, Estados Unidos, Irlanda e Reino Unido, Janio Cruz é o responsável pela visão estratégica que orienta a Global Education Consultancy Brasil.
+
+Sua trajetória combina o rigor acadêmico de uma formação em Ciências do Esporte pela Universidade de São Paulo (USP) com a prática educacional britânica e qualificações avançadas em Gestão de Projetos.
+
+Como ex-líder de Departamento de Educação Física, líder de grupo estudantil (todos os alunos de um ano) e Líder do Sistema britânico de Casas em Londres, Janio acumulou experiência em gestão de departamentos acadêmicos e programas de desenvolvimento estudantil. Essa vivência garante que cada solução oferecida pela nossa consultoria seja tecnicamente sólida, operacionalmente eficaz e culturalmente alinhada à realidade de cada escola.
+
+A rara combinação entre visão educacional brasileira e excelência institucional britânica permite a Janio criar soluções que respeitam o contexto local e, ao mesmo tempo, alcançam os mais altos padrões internacionais.
+
+Ele já liderou transformações curriculares, programas de formação docente e iniciativas de liderança estudantil que resultaram em melhorias mensuráveis no desempenho, engajamento e reputação escolar.
+
+Mais do que um consultor, Janio é um educador apaixonado por ajudar escolas a oferecer uma educação intencional e de alta qualidade, que prepara alunos para exames, para a vida e para o mundo.`
+                }
+            ]
+        };
+
+        // Services data (6 services as per PDFs)
+        const services = {
+            en: [
+                {
+                    title: "🌐 Bilingual Program Development & Excellence",
+                    description: "Design, audit, and enhance your bilingual/plurilingual education program",
+                    included: [
+                        "Comprehensive program audit (Auditoria Plurilingual)",
+                        "Integrated K-12 curriculum design",
+                        "Bilingual assessment tools and rubrics",
+                        "BNCC and international standards compliance verification",
+                        "Teacher training on curriculum implementation",
+                        "Parent communication resources",
+                        "Implementation roadmap and ongoing support"
+                    ],
+                    scenario: "Your school markets itself as \"bilingual,\" but parents complain their children aren't truly becoming bilingual. English and Portuguese are taught separately with no real integration. Teachers are confused about which content to teach in which language, and you're struggling to justify premium tuition. Results on language proficiency assessments are inconsistent, and you're losing families to competitors with more coherent programs.",
+                    solution: "We conduct a comprehensive audit of your current program, then design an integrated bilingual curriculum with clear language allocation strategies. We create detailed curriculum maps for all subjects and grades, develop bilingual assessment rubrics aligned with BNCC and international standards, train your teachers in CLIL methodology, and support implementation over 12 months. The result: a genuine, coherent bilingual program that produces measurably bilingual students.",
+                    duration: "4-12 months",
+                    bestFor: "Schools wanting to establish or significantly improve bilingual programs"
+                },
+                {
+                    title: "🧑‍🏫 Professional Development & Teacher Excellence",
+                    description: "Empower your educators with world-class bilingual teaching methodologies",
+                    included: [
+                        "CLIL (Content and Language Integrated Learning) methodology training",
+                        "Subject-specific bilingual teaching strategies",
+                        "Specialized workshops (PE-CLIL, Science language, Math in bilingual context)",
+                        "Differentiated instruction for mixed-ability classrooms",
+                        "Assessment strategies for bilingual learners",
+                        "Ongoing coaching and classroom observations",
+                        "Demo lessons and co-teaching sessions",
+                        "Teacher resource library and planning templates"
+                    ],
+                    scenario: "Your teachers want to deliver bilingual lessons but feel unprepared and overwhelmed. Many lack confidence using English for instruction, especially in subjects like PE, Science, or Math. Some teachers revert to Portuguese when content gets complex, undermining the bilingual program. Teacher turnover is high because the lack of structure and support makes bilingual teaching feel impossible. Students aren't progressing as expected because teaching quality is inconsistent.",
+                    solution: "We provide comprehensive professional development tailored to your teachers' needs. Through hands-on CLIL training, subject-specific workshops, demo lessons, and ongoing coaching, we build teacher confidence and competence in bilingual instruction. We model effective lessons in real classrooms (including PE-CLIL demonstrations), provide planning templates and resources, and offer continuous support throughout the school year. Teachers feel empowered, turnover decreases, and student outcomes improve dramatically.",
+                    duration: "6-12 months",
+                    bestFor: "Schools with teachers lacking confidence in bilingual delivery"
+                },
+                {
+                    title: "🎓 Student Leadership & Engagement",
+                    description: "Cultivate vibrant school culture through structured leadership programs",
+                    included: [
+                        "House System or student leadership program design",
+                        "Student leader selection and election process",
+                        "Leadership training workshops (12+ sessions)",
+                        "House identity development (names, colours, values, logos)",
+                        "Competition and event calendar design",
+                        "Extracurricular program enhancement",
+                        "Staff training on mentoring student leaders",
+                        "Point tracking system and recognition framework",
+                        "Sustainability planning and operations manual"
+                    ],
+                    scenario: "Students lack ownership of their school community and show little peer-to-peer motivation. Participation in extracurricular activities is disappointingly low. Behavioural issues are common because students feel disconnected from the school. There's no sense of belonging across year groups, and graduating students don't identify with school values. Parents complain the school feels \"just academic\" with no real community spirit. You're losing students to competitors with more vibrant cultures.",
+                    solution: "We implement a comprehensive House System (or alternative leadership structure) that transforms your school culture over 12 months. Students are organized into houses with distinct identities, compete in academic and extracurricular events, and take on real leadership responsibilities. We train student leaders, design engaging competitions, enhance your extracurricular offerings, and create traditions that build lasting school spirit. Within a year, you'll have a vibrant, self-sustaining culture where students are motivated, engaged, and proud to be part of your school community.",
+                    duration: "12 months",
+                    bestFor: "Schools struggling with student motivation and school spirit"
+                },
+                {
+                    title: "🧭 Strategic Planning & Operational Excellence",
+                    description: "Data-driven leadership for sustainable school improvement",
+                    included: [
+                        "Facilitated strategic planning sessions",
+                        "Vision, mission, and values clarification",
+                        "SMART goals and KPI identification",
+                        "Custom performance dashboard (Panel of Indicators)",
+                        "Educational Project Management Office (PMO) setup",
+                        "Project management training for leadership team",
+                        "Implementation roadmap with clear milestones",
+                        "Progress monitoring tools and accountability systems",
+                        "Quarterly review sessions"
+                    ],
+                    scenario: "Your school has ambitious goals but lacks clear direction and alignment. Initiatives start with enthusiasm but stall mid-semester because there's no structured follow-through. You collect lots of data but can't easily track what's actually improving. The leadership team isn't aligned on priorities, and teachers are confused about which initiatives to prioritize. Projects run over budget and timeline because there's no project management discipline. You know you need to improve, but you're not sure where to focus efforts for maximum impact.",
+                    solution: "We guide your leadership team through a structured strategic planning process to define clear goals, priorities, and success metrics. We build a custom KPI dashboard that visualizes your school's progress at a glance, making data-driven decisions easy. We establish an Educational PMO structure that ensures your initiatives actually get completed on time and on budget. With clear goals, visible progress tracking, and project management discipline, your ambitious vision becomes achievable reality. Leadership is aligned, teachers know priorities, and measurable improvement happens.",
+                    duration: "6-12 months",
+                    bestFor: "Schools with ambition but lacking clear direction and systems"
+                },
+                {
+                    title: "🌍 International Accreditation & Global Partnerships",
+                    description: "Position your school on the world stage",
+                    included: [
+                        "IB/Cambridge/international accreditation readiness assessment",
+                        "Gap analysis and improvement roadmap",
+                        "Application documentation support",
+                        "Teacher training for international standards",
+                        "Curriculum alignment (BNCC + international frameworks)",
+                        "International school partnership facilitation",
+                        "Student exchange program design and coordination",
+                        "Risk assessment and logistics planning",
+                        "Ongoing accreditation maintenance support"
+                    ],
+                    scenario: "Your school wants international recognition to differentiate from competitors and attract globally-minded families. You're interested in IB, Cambridge, or other international accreditations but don't know where to start or if you're ready. You'd like to offer student exchanges and international partnerships but lack connections and don't know how to manage the logistics safely. Your curriculum meets BNCC requirements but you're unsure how to integrate international standards without creating chaos. You risk investing time and money in accreditation only to fail the evaluation.",
+                    solution: "We conduct a thorough readiness assessment and create a step-by-step roadmap to accreditation. We guide you through the entire process: gap analysis, curriculum alignment (BNCC + international), teacher training, documentation, and application submission. We leverage our UK and international school networks to connect you with vetted partner schools abroad and design meaningful exchange programs with full risk assessment and logistics planning. Within 12-18 months, your school achieves prestigious international accreditation, has active global partnerships, and can legitimately market itself as a truly international institution.",
+                    duration: "12-18 months",
+                    bestFor: "Schools seeking international recognition and global opportunities"
+                },
+                {
+                    title: "👪 Parent Engagement & Community Building",
+                    description: "Strengthen trust and communication with families",
+                    included: [
+                        "Bilingual communication strategy development",
+                        "Newsletter templates and content calendar",
+                        "Social media content plan and training",
+                        "Parent workshop series design and facilitation",
+                        "Feedback system implementation (surveys, focus groups)",
+                        "Parent orientation program for new families",
+                        "Community event planning",
+                        "Crisis communication protocols",
+                        "Communication effectiveness evaluation"
+                    ],
+                    scenario: "Parents don't fully understand or support your bilingual/international program. Communication from the school is sporadic and only in Portuguese, leaving international families confused. Parents complain they don't know what their children are learning or how to support them at home. There's low turnout at school events and limited parent volunteering. Negative rumours spread on WhatsApp groups because official information is scarce. Parent satisfaction surveys show declining scores, and some families are considering transferring to schools with better communication. You're losing the partnership and trust essential for school success.",
+                    solution: "We develop a comprehensive, proactive parent communication strategy that keeps families informed and engaged. We create bilingual newsletter templates, social media content calendars, and parent workshop programs that explain your educational approach clearly. We implement feedback systems so parents feel heard, design orientation programs for new families, and train your staff in effective family communication. We help you build a supportive parent community that understands your program, reinforces learning at home, and becomes your best marketing through positive word-of-mouth. Parent satisfaction increases, retention improves, and your school becomes known for exceptional family partnership.",
+                    duration: "6-9 months",
+                    bestFor: "Schools with parent dissatisfaction or low engagement"
+                }
+            ],
+            pt: [
+                {
+                    title: "🌐 Desenvolvimento e Excelência de Programa Bilíngue",
+                    description: "Projete, audite e aprimore seu programa de educação bilíngue/plurilíngue",
+                    included: [
+                        "Auditoria abrangente do programa (Auditoria Plurilíngue)",
+                        "Design de currículo integrado K-12",
+                        "Ferramentas e rubricas de avaliação bilíngue",
+                        "Verificação de conformidade com BNCC e padrões internacionais",
+                        "Treinamento de professores na implementação curricular",
+                        "Recursos de comunicação com pais",
+                        "Roteiro de implementação e suporte contínuo"
+                    ],
+                    scenario: "Sua escola se promove como \"bilíngue\", mas pais reclamam que seus filhos não estão realmente se tornando bilíngues. Inglês e português são ensinados separadamente sem integração real. Professores estão confusos sobre qual conteúdo ensinar em qual idioma, e você está lutando para justificar mensalidade premium. Resultados em avaliações de proficiência linguística são inconsistentes, e você está perdendo famílias para concorrentes com programas mais coerentes.",
+                    solution: "Conduzimos uma auditoria abrangente do seu programa atual, depois projetamos um currículo bilíngue integrado com estratégias claras de alocação de idioma. Criamos mapas curriculares detalhados para todas as matérias e séries, desenvolvemos rubricas de avaliação bilíngue alinhadas com BNCC e padrões internacionais, treinamos seus professores em metodologia CLIL e apoiamos a implementação durante 12 meses. O resultado: um programa bilíngue genuíno e coerente que transforma alunos em cidadãos globais bilíngues.",
+                    duration: "4-12 meses",
+                    bestFor: "Escolas que desejam estabelecer ou melhorar significativamente programas bilíngues"
+                },
+                {
+                    title: "🧑‍🏫 Desenvolvimento Profissional & Excelência Docente",
+                    description: "Capacite seus educadores com metodologias de ensino bilíngue de classe mundial",
+                    included: [
+                        "Treinamento em metodologia CLIL (Ensino Integrado de Conteúdo e Idioma)",
+                        "Estratégias de ensino bilíngue específicas por matéria",
+                        "Workshops especializados (PE-CLIL, linguagem de Ciências, Matemática em contexto bilíngue)",
+                        "Instrução diferenciada para salas de habilidades mistas",
+                        "Estratégias de avaliação para aprendizes bilíngues",
+                        "Coaching contínuo e observações de sala de aula",
+                        "Aulas demonstrativas e momentos de co-ensino",
+                        "Biblioteca de recursos para professores e modelos de planejamento"
+                    ],
+                    scenario: "Seus professores querem ministrar aulas bilíngues, mas se sentem despreparados e sobrecarregados. Muitos carecem de confiança usando inglês para instrução, especialmente em matérias como EF, Ciências ou Matemática. Alguns professores revertem para português quando o conteúdo fica complexo, minando o programa bilíngue. A rotatividade de professores é alta porque a falta de estrutura e suporte faz o ensino bilíngue parecer impossível. Alunos não estão progredindo como esperado porque a qualidade do ensino é inconsistente.",
+                    solution: "Fornecemos desenvolvimento profissional abrangente adaptado às necessidades dos seus professores. Através de treinamento prático em CLIL, workshops específicos por matéria, aulas demonstrativas e coaching contínuo, construímos confiança e competência docente em instrução bilíngue. Modelamos aulas eficazes em salas reais (incluindo demonstrações PE-CLIL), fornecemos modelos de planejamento e recursos, e oferecemos suporte contínuo durante o ano letivo. Professores se sentem capacitados, rotatividade diminui e resultados dos alunos melhoram dramaticamente.",
+                    duration: "6-12 meses",
+                    bestFor: "Escolas com professores que carecem de confiança em ensino bilíngue"
+                },
+                {
+                    title: "🎓 Liderança Estudantil & Engajamento",
+                    description: "Cultive cultura escolar vibrante através de programas estruturados de liderança",
+                    included: [
+                        "Design de Sistema de Casas ou programa de liderança estudantil",
+                        "Processo de seleção e eleição de líderes estudantis",
+                        "Workshops de treinamento de liderança (12+ sessões)",
+                        "Desenvolvimento de identidade das casas (nomes, cores, valores, logos)",
+                        "Design de calendário de competições e eventos",
+                        "Aprimoramento de programa extracurricular",
+                        "Treinamento de equipe para mentoria de líderes estudantis",
+                        "Sistema de rastreamento de pontos e framework de reconhecimento",
+                        "Planejamento de sustentabilidade e manual de operações"
+                    ],
+                    scenario: "Alunos carecem de senso de pertencimento à comunidade escolar e mostram pouca motivação entre pares. Participação em atividades extracurriculares é decepcionantemente baixa. Problemas comportamentais são comuns porque alunos se sentem desconectados da escola. Não há senso de pertencimento entre séries, e alunos formados não se identificam com valores escolares. Pais reclamam que a escola parece \"só acadêmica\" sem espírito comunitário real. Você está perdendo alunos para concorrentes com culturas mais vibrantes.",
+                    solution: "Implementamos um Sistema de Casas abrangente (ou estrutura alternativa de liderança) que transforma a cultura da sua escola ao longo de 12 meses. Alunos são organizados em casas com identidades distintas, competem em eventos acadêmicos e extracurriculares, e assumem responsabilidades reais de liderança. Treinamos líderes estudantis, projetamos competições envolventes, aprimoramos suas ofertas extracurriculares e criamos tradições que constroem espírito escolar duradouro. Em um ano, você terá uma cultura vibrante e autossustentável onde alunos estão motivados, engajados e orgulhosos de fazer parte da sua comunidade escolar.",
+                    duration: "12 meses",
+                    bestFor: "Escolas lutando com motivação estudantil e espírito escolar"
+                },
+                {
+                    title: "🧭 Planejamento Estratégico & Excelência Operacional",
+                    description: "Liderança baseada em dados para melhoria escolar sustentável",
+                    included: [
+                        "Sessões facilitadas de planejamento estratégico",
+                        "Clarificação de visão, missão e valores",
+                        "Identificação de metas SMART e KPIs",
+                        "Painel de desempenho customizado (Painel de Indicadores)",
+                        "Configuração de PMO Pedagógico (Escritório de Gestão de Projetos Educacionais)",
+                        "Treinamento em gestão de projetos para equipe de liderança",
+                        "Roteiro de implementação com marcos claros",
+                        "Ferramentas de monitoramento de progresso e sistemas de responsabilização",
+                        "Sessões de revisão trimestrais"
+                    ],
+                    scenario: "Sua escola tem metas ambiciosas, mas carece de direção e alinhamento claros. Iniciativas começam com entusiasmo, mas param no meio do semestre porque não há acompanhamento estruturado. Você coleta muitos dados, mas não consegue acompanhar facilmente o que está realmente melhorando. A equipe de liderança não está alinhada nas prioridades, e professores estão confusos sobre quais iniciativas priorizar. Projetos ultrapassam orçamento e cronograma porque não há disciplina de gestão de projetos. Você sabe que precisa melhorar, mas não tem certeza de onde focar esforços para máximo impacto.",
+                    solution: "Guiamos sua equipe de liderança através de um processo estruturado de planejamento estratégico para definir metas, prioridades e métricas de sucesso claras. Construímos um painel KPI customizado que visualiza o progresso da sua escola num relance, tornando decisões baseadas em dados fáceis. Estabelecemos uma estrutura de PMO Educacional que garante que suas iniciativas sejam realmente concluídas no prazo e no orçamento. Com metas claras, rastreamento de progresso visível e disciplina de gestão de projetos, sua visão ambiciosa se torna realidade alcançável. Liderança está alinhada, professores conhecem prioridades e melhoria mensurável acontece.",
+                    duration: "6-12 meses",
+                    bestFor: "Escolas com ambição, mas faltando direção e sistemas claros"
+                },
+                {
+                    title: "🌍 Credenciamento Internacional & Parcerias Globais",
+                    description: "Posicione sua escola no cenário mundial",
+                    included: [
+                        "Avaliação de prontidão para credenciamento IB/Cambridge/internacional",
+                        "Análise de lacunas e roteiro de melhoria",
+                        "Suporte de documentação de aplicação",
+                        "Treinamento de professores para padrões internacionais",
+                        "Alinhamento curricular (BNCC + frameworks internacionais)",
+                        "Facilitação de parceria com escolas internacionais",
+                        "Design e coordenação de programa de intercâmbio estudantil",
+                        "Avaliação de riscos e planejamento logístico",
+                        "Suporte contínuo de manutenção de credenciamento"
+                    ],
+                    scenario: "Sua escola quer reconhecimento internacional para se diferenciar dos concorrentes e atrair famílias com mentalidade global. Você está interessado em IB, Cambridge ou outros credenciamentos internacionais, mas não sabe por onde começar ou se está pronto. Gostaria de oferecer intercâmbios estudantis e parcerias internacionais, mas carece de conexões e não sabe como gerenciar a logística com segurança. Seu currículo atende requisitos BNCC, mas você não tem certeza de como integrar padrões internacionais sem criar caos. Você arrisca investir tempo e dinheiro em credenciamento apenas para falhar na avaliação.",
+                    solution: "Conduzimos uma avaliação completa de prontidão e criamos um roteiro passo a passo para credenciamento. Guiamos você através de todo o processo: análise de lacunas, alinhamento curricular (BNCC + internacional), treinamento de professores, documentação e submissão de aplicação. Aproveitamos nossas redes de escolas do Reino Unido e internacionais para conectá-lo com escolas parceiras verificadas no exterior e projetamos programas de intercâmbio significativos com avaliação completa de riscos e planejamento logístico. Em 12-18 meses, sua escola alcança credenciamento internacional prestigioso, tem parcerias globais ativas e pode legitimamente se promover como uma instituição verdadeiramente internacional.",
+                    duration: "12-18 meses",
+                    bestFor: "Escolas buscando reconhecimento internacional e oportunidades globais"
+                },
+                {
+                    title: "👪 Engajamento de Pais & Construção de Comunidade",
+                    description: "Fortaleça confiança e comunicação com famílias",
+                    included: [
+                        "Desenvolvimento de estratégia de comunicação bilíngue",
+                        "Modelos de newsletter e calendário de conteúdo",
+                        "Plano de conteúdo e treinamento em redes sociais",
+                        "Design e facilitação de série de workshops para pais",
+                        "Implementação de sistema de feedback (pesquisas, grupos focais)",
+                        "Programa de orientação para pais de famílias novas",
+                        "Planejamento de eventos comunitários",
+                        "Protocolos de comunicação de crise",
+                        "Avaliação de eficácia de comunicação"
+                    ],
+                    scenario: "Pais não entendem ou apoiam totalmente seu programa bilíngue/internacional. Comunicação da escola é esporádica e apenas em português, deixando famílias internacionais confusas. Pais reclamam que não sabem o que seus filhos estão aprendendo ou como apoiá-los em casa. Há baixa participação em eventos escolares e voluntariado limitado de pais. Rumores negativos se espalham em grupos de WhatsApp porque informação oficial é escassa. Pesquisas de satisfação dos pais mostram pontuações em declínio, e algumas famílias estão considerando transferência para escolas com melhor comunicação. Você está perdendo a parceria e confiança essenciais para sucesso escolar.",
+                    solution: "Desenvolvemos uma estratégia abrangente e proativa de comunicação com pais que mantém famílias informadas e engajadas. Criamos modelos de newsletter bilíngue, calendários de conteúdo de redes sociais e programas de workshops para pais que explicam sua abordagem educacional claramente. Implementamos sistemas de feedback para que pais se sintam ouvidos, projetamos programas de orientação para famílias novas e treinamos sua equipe em comunicação eficaz com famílias. Ajudamos você a construir uma comunidade de pais apoiadora que entende seu programa, reforça aprendizado em casa e se torna seu melhor marketing através de boca a boca positivo. Satisfação dos pais aumenta, retenção melhora e sua escola se torna conhecida por parceria familiar excepcional.",
+                    duration: "6-9 meses",
+                    bestFor: "Escolas com insatisfação dos pais ou baixo engajamento"
+                }
+            ]
+        };
+
+        // Render foundation cards
+        function renderFoundation() {
+            const grid = document.getElementById('foundationGrid');
+            grid.innerHTML = '';
+            
+            foundation[currentLang].forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'foundation-card';
+                card.innerHTML = `
+                    <h3><span class="foundation-icon">${item.icon}</span> ${item.title}</h3>
+                    <div class="foundation-preview">
+                        <p>${item.preview}</p>
+                    </div>
+                    <div class="foundation-details">
+                        <div class="foundation-full-text">${item.fullText}</div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', function() {
+                    this.classList.toggle('expanded');
+                });
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Render team cards
+        function renderTeam() {
+            const grid = document.getElementById('teamGrid');
+            grid.innerHTML = '';
+            
+            team[currentLang].forEach((member, index) => {
+                const card = document.createElement('div');
+                card.className = 'team-card';
+                card.innerHTML = `
+                    <div class="team-photo">${member.initials}</div>
+                    <h3>${member.name}</h3>
+                    <p class="team-position">${member.position}</p>
+                    <div class="team-preview">
+                        <p>${member.preview}</p>
+                    </div>
+                    <div class="team-details">
+                        <div class="team-full-bio">${member.fullBio.split('\n\n').map(para => `<p>${para}</p>`).join('')}</div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', function() {
+                    this.classList.toggle('expanded');
+                });
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Render services
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = '';
+            
+            services[currentLang].forEach((service, index) => {
+                const card = document.createElement('div');
+                card.className = 'service-card';
+                card.innerHTML = `
+                    <h3><span class="service-icon">${service.title.split(' ')[0]}</span> ${service.title.substring(service.title.indexOf(' ') + 1)}</h3>
+                    <div class="service-preview">
+                        <p>${service.description}</p>
+                    </div>
+                    <div class="service-details">
+                        <div class="service-full-description">
+                            <div class="service-included">
+                                <h4>${currentLang === 'en' ? "What's Included:" : 'O Que Está Incluído:'}</h4>
+                                <ul>
+                                    ${service.included.map(item => `<li>${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="service-scenario">
+                                <strong>${currentLang === 'en' ? 'Scenario:' : 'Cenário:'}</strong> ${service.scenario}
+                            </div>
+                            <div class="service-solution">
+                                <strong>${currentLang === 'en' ? 'Solution:' : 'Solução:'}</strong> ${service.solution}
+                            </div>
+                            <div class="service-meta">
+                                <div>
+                                    <strong>${currentLang === 'en' ? 'Duration:' : 'Duração:'}</strong>
+                                    ${service.duration}
+                                </div>
+                                <div>
+                                    <strong>${currentLang === 'en' ? 'Best For:' : 'Melhor Para:'}</strong>
+                                    ${service.bestFor}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', function() {
+                    this.classList.toggle('expanded');
+                });
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Toggle language
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'pt' : 'en';
+            updateContent();
+            renderFoundation();
+            renderTeam();
+            renderServices();
+        }
+
+        // Update content based on language
+        function updateContent() {
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if (text) {
+                    el.textContent = text;
+                }
+            });
+        }
+
+        // Toggle mobile menu
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        // Check for success parameter in URL
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('success') === 'true') {
+            document.getElementById('successMessage').style.display = 'block';
+        }
+
+        function closeSuccess() {
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            renderFoundation();
+            renderTeam();
+            renderServices();
+        });
+    </script>
+</body>
+</html>
